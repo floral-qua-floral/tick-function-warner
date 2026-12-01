@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "tick-function-warner",
+	"version": "${version}",
+	"name": "Tick Function Warner",
+	"description": "Alerts the user to any functions which have been added to the #minecraft:tick tag.",
+	"authors": [
+		"floralQuaFloral"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/tick-function-warner",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/tick-function-warner/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.fqf.tickfunctionwarner.TickFunctionWarner"
+		],
+		"client": [
+			"com.fqf.tickfunctionwarner.client.TickFunctionWarnerClient"
+		]
+	},
+	"mixins": [
+		"tick-function-warner.mixins.json",
+		{
+			"config": "tick-function-warner.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
