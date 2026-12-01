@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "tsfscoolcurses:tick",
+    {
+      "id": "doggy:pooper",
+      "required": false
+    }
+  ]
+}

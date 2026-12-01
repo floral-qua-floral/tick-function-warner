@@ -1,0 +1,8 @@
+{
+  "tick-function-warner.warning.first": "Tick Function Warner has identified one or more unauthorized functions in #minecraft:tick:",
+  "tick-function-warner.warning.second": "To authorize a tag, add its ID to either of #%s or #%s.",
+  "tick-function-warner.warning.hover": "Click to examine",
+
+  "tick-function-warner.command.result": "Contents of %s:",
+  "tick-function-warner.command.not_found": "%s is not an unauthorized tick function."
+}
