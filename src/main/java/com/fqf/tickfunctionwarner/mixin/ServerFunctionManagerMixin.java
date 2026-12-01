@@ -31,7 +31,6 @@ public abstract class ServerFunctionManagerMixin {
 			)
 	)
 	private void processTickingFunctionsList(ServerFunctionManager instance, List<CommandFunction<CommandSourceStack>> value, Operation<Void> original) {
-		// Now actually set the ticking functions list to the filtered one pretty pleasies :3
 		original.call(instance, TickFunctionWarner.processTickingFunctionsList(instance, value));
 	}
 

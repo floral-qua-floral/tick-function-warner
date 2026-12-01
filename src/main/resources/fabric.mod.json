@@ -3,13 +3,13 @@
 	"id": "tick-function-warner",
 	"version": "${version}",
 	"name": "Tick Function Warner",
-	"description": "Alerts the user to any functions which have been added to the #minecraft:tick tag.",
+	"description": "Alerts you to any functions in the #minecraft:tick tag, & optionally rejects them.",
 	"authors": [
 		"floralQuaFloral"
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/tick-function-warner",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/floral-qua-floral/tick-function-warner"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/tick-function-warner/icon.png",

@@ -1,12 +1,11 @@
 package com.fqf.tickfunctionwarner;
 
-import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableSet;
-import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.ChatFormatting;
+
+import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -14,15 +13,21 @@ import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.commands.execution.UnboundEntryAction;
 import net.minecraft.commands.functions.CommandFunction;
 import net.minecraft.commands.functions.PlainTextFunction;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.ServerFunctionManager;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.ServerFunctionManager;
-import net.minecraft.server.level.ServerPlayer;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
 
 import java.util.Collection;
 import java.util.List;
@@ -59,7 +64,7 @@ public class TickFunctionWarner implements ModInitializer {
 
 		CommandRegistrationCallback.EVENT.register((commandDispatcher, commandBuildContext, commandSelection) ->
 				commandDispatcher.register(Commands.literal("viewfunction")
-						.requires(commandSourceStack -> commandSourceStack.hasPermission(2))
+						.requires(commandSourceStack -> commandSourceStack.hasPermission(2) || commandSourceStack.getServer().isSingleplayer())
 						.then(Commands.argument("function", ResourceLocationArgument.id())
 								.suggests((context, builder) -> {
 									ServerFunctionManager manager = context.getSource().getServer().getFunctions();
